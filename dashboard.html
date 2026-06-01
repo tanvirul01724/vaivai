@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<script type="module" src="auth.js"></script>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>👑 Admin Dashboard</h1>
+
+<p>সব comment এখানে দেখা যাবে</p>
+
+<hr>
+
+<div id="allComments"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { 
+  getFirestore, collection, onSnapshot 
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB88_eR-nk6HaFJuS-hmsMnIWxBxWN4Gzs",
+  authDomain: "vaivai-8bc9e.firebaseapp.com",
+  projectId: "vaivai-8bc9e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const ref = collection(db, "comments");
+
+onSnapshot(ref, (snap) => {
+  let html = "";
+
+  snap.forEach(doc => {
+    let d = doc.data();
+    html += `<p><b>${d.name}</b>: ${d.comment}</p>`;
+  });
+
+  document.getElementById("allComments").innerHTML = html;
+});
+</script>
+
+</body>
+</html>
